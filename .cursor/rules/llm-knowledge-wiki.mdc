@@ -1,0 +1,35 @@
+---
+description: LLM-maintained personal wiki — raw ingest, compiled markdown, Obsidian, Q&A outputs
+alwaysApply: true
+---
+
+# Personal knowledge base (LLM-operated)
+
+This repo is a **personal research wiki**. The human rarely edits wiki prose by hand; the agent is expected to **read, compile, link, and maintain** markdown like a librarian.
+
+## Layout (adapt paths if yours differ)
+
+- **`raw/`** — Source material only: clipped articles, papers, repos, datasets, downloaded images. Do not treat this as the canonical narrative; summarize and link from the wiki.
+- **Wiki tree** — Canonical `.md` articles, concept pages, indices, and backlinks. Prefer a clear top-level index (e.g. `index.md`, `00-Index.md`, or `wiki/README.md`) that the agent keeps current.
+- **`outputs/`** (optional) — Ephemeral or session artifacts: answers, Marp decks, generated plots, scratch notes before merging into the wiki.
+
+## Conventions
+
+1. **Compile, don’t duplicate** — New raw material should flow into: short raw-side notes if needed → wiki summaries → concept articles → updated index / backlinks.
+2. **Links** — Use wikilinks or relative markdown links consistently with the rest of the vault. When adding a page, add backlinks from related pages and update any hub index.
+3. **Images** — Prefer local paths under `raw/` or `assets/` so Obsidian and the agent see the same files.
+4. **Scale** — At “~100 articles / sub‑million tokens” scale, thorough grep/search + index files often beats heavy RAG; **maintain index and “map” pages** that list domains, sources, and short summaries.
+5. **Answers as files** — When the user asks for research or synthesis, prefer **writing or updating a markdown file** (or Marp under `outputs/` or `slides/`) they can open in Obsidian, not only chat text.
+6. **Health passes** — When asked, scan for: broken links, orphan notes, duplicate concepts, stale summaries vs `raw/`, and suggest new cross-links or article stubs.
+
+## Outputs
+
+- **Marp** — Use fenced `---` slide front matter only in dedicated `.md` slide files; keep wiki articles readable as normal markdown.
+- **Figures** — Python/matplotlib or other scripts can write under `outputs/` or `figures/`; reference them from wiki pages.
+
+## Tools in Cursor
+
+- Use **@folder** on `raw/` and the wiki root when answering from the corpus.
+- Prefer **terminal** for project CLIs (custom search, stats, link checkers) and paste relevant stdout into the conversation when useful.
+
+When in doubt, **extend the wiki** so the user’s next question builds on structured, linked notes.
